@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "Articulos.h"
+#include "ListaAdyacencia.h"
 
 int main() {
     Articulos articulos;
@@ -9,6 +10,12 @@ int main() {
         return 1;
     }
 
-    std::cout << "Articulos leidos: " << articulos.cantidad() << "\n";
+    ListaAdyacencia grafo(articulos.cantidad());
+    if (!grafo.cargar("data/enlaces.txt", articulos)) {
+        std::cerr << "No se pudo abrir data/enlaces.txt\n";
+        return 1;
+    }
+
+    std::cout << "Grafo cargado con " << grafo.cantidadVertices() << " articulos\n";
     return 0;
 }
