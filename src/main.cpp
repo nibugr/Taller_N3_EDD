@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "Articulos.h"
+#include "Buscador.h"
 #include "ListaAdyacencia.h"
 
 int main() {
@@ -16,6 +17,13 @@ int main() {
         return 1;
     }
 
-    std::cout << "Grafo cargado con " << grafo.cantidadVertices() << " articulos\n";
+    // Prueba rápida con el ejemplo del enunciado
+    int origen = articulos.buscarId("Tyrannosaurus");
+    int destino = articulos.buscarId("Batman");
+
+    Buscador buscador(grafo);
+    for (int id : buscador.bfs(origen, destino)) {
+        std::cout << articulos.nombre(id) << "\n";
+    }
     return 0;
 }
