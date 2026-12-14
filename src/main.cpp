@@ -22,7 +22,7 @@ int main() {
     int destino = articulos.buscarId("Batman");
 
     Buscador buscador(grafo);
-    for (int id : buscador.bfs(origen, destino)) {
+    for (int id : buscador.dfs(origen, destino)) {
         std::cout << articulos.nombre(id) << "\n";
     }
     return 0;

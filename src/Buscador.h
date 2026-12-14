@@ -13,6 +13,7 @@ public:
     explicit Buscador(const Grafo& grafo);
 
     std::vector<int> bfs(int origen, int destino) const;
+    std::vector<int> dfs(int origen, int destino) const;
 
 private:
     const Grafo& grafo;
